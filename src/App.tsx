@@ -113,10 +113,10 @@ const nav = [
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5 shrink-0" aria-label="Gifted Tech home">
-      <span className="grid place-items-center w-9 h-9 rounded-lg bg-teal-700 text-white font-bold text-lg">G</span>
+      <span className="grid place-items-center w-10 h-10 rounded-2xl btn-primary text-white font-bold text-lg">G</span>
       <span className="leading-tight">
-        <span className="block font-bold text-slate-900">Gifted Tech</span>
-        <span className="block text-xs text-slate-500">gifted.co.ke</span>
+        <span className="block font-bold text-white tracking-tight">Gifted Tech</span>
+        <span className="block text-xs text-teal-200/80">gifted.co.ke</span>
       </span>
     </Link>
   );
@@ -133,38 +133,44 @@ function Header() {
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [open]);
   const linkCls = ({ isActive }: { isActive: boolean }) =>
-    `px-3 py-2 rounded-md text-sm font-medium ${isActive ? "text-teal-800 bg-teal-50" : "text-slate-700 hover:text-slate-950 hover:bg-slate-100"}`;
+    `px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${isActive ? "text-white bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]" : "text-slate-200 hover:text-white hover:bg-white/10"}`;
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-slate-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 px-3 sm:px-6 pt-3 sm:pt-4">
+      <div className="glass-nav max-w-6xl mx-auto px-4 sm:px-5 h-16 rounded-3xl flex items-center justify-between gap-4">
         <Logo />
         <nav className="hidden md:flex items-center gap-1" aria-label="Main">
           {nav.map((n) => <NavLink key={n.to} to={n.to} end={n.to === "/"} className={linkCls}>{n.label}</NavLink>)}
-          <a href="https://pay.gifted.co.ke" className="ml-2 px-4 py-2 rounded-md bg-slate-900 text-white text-sm font-medium hover:bg-slate-700">
+          <a href="https://pay.gifted.co.ke" className="ml-2 px-4 py-2 rounded-full btn-primary text-white text-sm font-semibold">
             Gifted Pay
           </a>
         </nav>
         <button
-          className="md:hidden p-2 -mr-2 text-slate-800" aria-label={open ? "Close menu" : "Open menu"}
+          className="md:hidden p-2.5 -mr-1 text-white rounded-full bg-white/10 border border-white/20" aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open} onClick={() => setOpen(!open)}
         >
           {open ? <X size={26} /> : <Menu size={26} />}
         </button>
       </div>
       {open && (
-        <div className="md:hidden fixed inset-0 top-16 z-40">
-          <div className="absolute inset-0 bg-slate-950/40" onClick={() => setOpen(false)} />
-          <nav className="absolute right-0 top-0 h-full w-72 max-w-[85vw] bg-white shadow-xl p-4 flex flex-col gap-1" aria-label="Mobile">
+        <div className="md:hidden fixed inset-0 z-50">
+          <div className="absolute inset-0 bg-slate-950/55 backdrop-blur-sm" onClick={() => setOpen(false)} />
+          <nav className="menu-in glass-strong absolute right-3 top-3 bottom-3 w-72 max-w-[85vw] rounded-3xl p-4 flex flex-col gap-1" aria-label="Mobile">
+            <div className="flex items-center justify-between px-2 pb-3">
+              <span className="font-bold text-white">Menu</span>
+              <button className="p-2.5 rounded-full bg-white/10 border border-white/20 text-white" aria-label="Close menu" onClick={() => setOpen(false)}>
+                <X size={22} />
+              </button>
+            </div>
             {nav.map((n) => (
               <NavLink key={n.to} to={n.to} end={n.to === "/"}
-                className={({ isActive }) => `px-3 py-3 rounded-md font-medium ${isActive ? "text-teal-800 bg-teal-50" : "text-slate-800 hover:bg-slate-100"}`}>
+                className={({ isActive }) => `px-4 py-3.5 rounded-2xl font-medium ${isActive ? "text-white bg-white/15" : "text-slate-100 hover:bg-white/10"}`}>
                 {n.label}
               </NavLink>
             ))}
-            <a href="https://pay.gifted.co.ke" className="mt-3 px-3 py-3 rounded-md bg-slate-900 text-white font-medium text-center">
+            <a href="https://pay.gifted.co.ke" className="mt-3 px-3 py-3 rounded-2xl btn-primary text-white font-semibold text-center">
               Open Gifted Pay
             </a>
-            <p className="mt-auto px-3 text-sm text-slate-500">
+            <p className="mt-auto px-3 text-sm text-slate-300">
               <a className="underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </p>
           </nav>
@@ -176,8 +182,8 @@ function Header() {
 
 function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-300">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="px-3 sm:px-6 pb-6 pt-4 text-slate-300">
+      <div className="glass max-w-6xl mx-auto px-6 sm:px-8 py-10 rounded-[2rem] grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="text-white font-bold text-lg">Gifted Tech</p>
           <p className="mt-3 text-sm leading-relaxed">
@@ -185,10 +191,10 @@ function Footer() {
             APIs and open-source utilities that people actually use.
           </p>
           <div className="mt-4 flex gap-3">
-            <a aria-label="GitHub" className="hover:text-white" href="https://github.com/mauricegift"><Github size={20} /></a>
-            <a aria-label="Instagram" className="hover:text-white" href="https://instagram.com/gifted_.space"><Instagram size={20} /></a>
-            <a aria-label="Twitter / X" className="hover:text-white" href="https://x.com/GiftedMauriceKe"><Twitter size={20} /></a>
-            <a aria-label="WhatsApp channel" className="hover:text-white" href={WHATSAPP_CHANNEL}><MessageCircle size={20} /></a>
+            <a aria-label="GitHub" className="grid place-items-center w-10 h-10 rounded-full bg-white/10 border border-white/15 hover:bg-white/20 hover:text-white transition-colors" href="https://github.com/mauricegift"><Github size={18} /></a>
+            <a aria-label="Instagram" className="grid place-items-center w-10 h-10 rounded-full bg-white/10 border border-white/15 hover:bg-white/20 hover:text-white transition-colors" href="https://instagram.com/gifted_.space"><Instagram size={18} /></a>
+            <a aria-label="Twitter / X" className="grid place-items-center w-10 h-10 rounded-full bg-white/10 border border-white/15 hover:bg-white/20 hover:text-white transition-colors" href="https://x.com/GiftedMauriceKe"><Twitter size={18} /></a>
+            <a aria-label="WhatsApp channel" className="grid place-items-center w-10 h-10 rounded-full bg-white/10 border border-white/15 hover:bg-white/20 hover:text-white transition-colors" href={WHATSAPP_CHANNEL}><MessageCircle size={18} /></a>
           </div>
         </div>
         <div>
@@ -219,11 +225,9 @@ function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-slate-800">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-sm text-slate-400 flex flex-wrap gap-2 justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 text-sm text-slate-400 flex flex-wrap gap-2 justify-between">
           <span>© {new Date().getFullYear()} Gifted Tech. All rights reserved.</span>
           <span>Built in Kenya.</span>
-        </div>
       </div>
     </footer>
   );
@@ -231,15 +235,15 @@ function Footer() {
 
 function ProductCard({ p }: { p: Product }) {
   return (
-    <article className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col hover:border-teal-600 transition-colors">
+    <article className="glass glass-hover reveal rounded-3xl p-6 flex flex-col">
       <div className="flex items-start justify-between gap-3">
-        <span className="grid place-items-center w-11 h-11 rounded-lg bg-teal-50 text-teal-800">{p.icon}</span>
-        <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">{p.tag}</span>
+        <span className="grid place-items-center w-12 h-12 rounded-2xl icon-chip">{p.icon}</span>
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-teal-200 bg-white/10 border border-white/15 rounded-full px-2.5 py-1">{p.tag}</span>
       </div>
-      <h3 className="mt-4 text-lg font-bold text-slate-900">{p.name}</h3>
-      <p className="mt-2 text-sm text-slate-600 leading-relaxed flex-1">{p.desc}</p>
-      <p className="mt-3 text-xs text-slate-500">{p.meta}</p>
-      <a href={p.url} className="mt-4 inline-flex items-center gap-1.5 font-medium text-teal-800 hover:text-teal-600">
+      <h3 className="mt-4 text-lg font-bold text-white">{p.name}</h3>
+      <p className="mt-2 text-sm text-slate-300 leading-relaxed flex-1">{p.desc}</p>
+      <p className="mt-3 text-xs text-slate-400">{p.meta}</p>
+      <a href={p.url} className="mt-4 inline-flex items-center gap-1.5 font-medium text-teal-300 hover:text-teal-200">
         {p.cta} <ArrowUpRight size={16} />
       </a>
     </article>
@@ -249,9 +253,9 @@ function ProductCard({ p }: { p: Product }) {
 function SectionHead({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
   return (
     <div className="max-w-2xl">
-      <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">{kicker}</p>
-      <h2 className="mt-2 text-3xl font-bold text-slate-900">{title}</h2>
-      {sub && <p className="mt-3 text-slate-600 leading-relaxed">{sub}</p>}
+      <p className="inline-block text-xs font-bold uppercase tracking-[0.18em] text-teal-200 bg-white/10 border border-white/15 rounded-full px-3 py-1.5">{kicker}</p>
+      <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">{title}</h2>
+      {sub && <p className="mt-3 text-slate-300 leading-relaxed">{sub}</p>}
     </div>
   );
 }
@@ -259,12 +263,12 @@ function SectionHead({ kicker, title, sub }: { kicker: string; title: string; su
 function Home() {
   return (
     <>
-      <section className="bg-slate-950 text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="text-white px-3 sm:px-6 pt-6 sm:pt-10">
+        <div className="glass-strong reveal max-w-6xl mx-auto px-6 sm:px-10 py-12 sm:py-16 rounded-[2rem] grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="min-w-0">
-            <p className="text-teal-300 font-semibold text-sm uppercase tracking-wide">Gifted Tech · Eldoret, Kenya</p>
-            <h1 className="mt-4 text-4xl sm:text-5xl font-bold leading-tight">
-              Payments, media tools and APIs, built and run in Kenya.
+            <p className="inline-block text-teal-200 font-semibold text-xs uppercase tracking-[0.18em] bg-white/10 border border-white/15 rounded-full px-3 py-1.5">Gifted Tech · Eldoret, Kenya</p>
+            <h1 className="mt-5 text-4xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.08] tracking-tight">
+              Payments, media tools and APIs, <span className="text-gradient">built and run in Kenya.</span>
             </h1>
             <p className="mt-5 text-slate-300 text-lg leading-relaxed">
               We ship products people use every day — from Gifted Pay for M-Pesa
@@ -272,18 +276,18 @@ function Home() {
               the same quality of software for clients.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/products" className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-teal-600 font-medium hover:bg-teal-500">
+              <Link to="/products" className="inline-flex items-center gap-2 px-5 py-3 rounded-full btn-primary font-semibold">
                 See our products <ArrowRight size={18} />
               </Link>
-              <Link to="/contact" className="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-slate-600 font-medium hover:bg-slate-800">
+              <Link to="/contact" className="inline-flex items-center gap-2 px-5 py-3 rounded-full btn-glass font-semibold text-white">
                 Start a project
               </Link>
             </div>
           </div>
-          <div className="grid gap-3 min-w-0">
+          <div className="grid gap-3 min-w-0 reveal reveal-2">
             {products.slice(0, 4).map((p) => (
-              <a key={p.name} href={p.url} className="flex items-center gap-4 min-w-0 overflow-hidden bg-slate-900 border border-slate-800 rounded-xl p-4 hover:border-teal-500 transition-colors">
-                <span className="grid place-items-center w-11 h-11 rounded-lg bg-slate-800 text-teal-300 shrink-0">{p.icon}</span>
+              <a key={p.name} href={p.url} className="flex items-center gap-4 min-w-0 overflow-hidden glass glass-hover rounded-2xl p-4 ">
+                <span className="grid place-items-center w-12 h-12 rounded-2xl icon-chip shrink-0">{p.icon}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{p.name}</span>
                   <span className="block text-sm text-slate-400 truncate">{p.meta} · {p.tag}</span>
@@ -301,21 +305,21 @@ function Home() {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {products.slice(0, 6).map((p) => <ProductCard key={p.name} p={p} />)}
         </div>
-        <Link to="/products" className="mt-8 inline-flex items-center gap-2 font-medium text-teal-800 hover:text-teal-600">
+        <Link to="/products" className="mt-8 inline-flex items-center gap-2 font-medium text-teal-300 hover:text-teal-200">
           All products <ArrowRight size={18} />
         </Link>
       </section>
 
-      <section className="bg-white border-y border-slate-200">
+      <section className="">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
           <SectionHead kicker="Services" title="We build for clients too"
             sub="The same team behind our products takes on client work: websites, payments, Android apps, bots and hosting." />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
-              <article key={s.name} className="border border-slate-200 rounded-xl p-6">
-                <span className="grid place-items-center w-11 h-11 rounded-lg bg-teal-50 text-teal-800">{s.icon}</span>
-                <h3 className="mt-4 font-bold text-slate-900">{s.name}</h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">{s.desc}</p>
+              <article key={s.name} className="glass glass-hover rounded-3xl p-6">
+                <span className="grid place-items-center w-12 h-12 rounded-2xl icon-chip">{s.icon}</span>
+                <h3 className="mt-4 font-bold text-white">{s.name}</h3>
+                <p className="mt-2 text-sm text-slate-300 leading-relaxed">{s.desc}</p>
               </article>
             ))}
           </div>
@@ -323,7 +327,7 @@ function Home() {
       </section>
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-        <div className="bg-slate-900 rounded-2xl px-6 py-10 sm:p-12 text-white grid lg:grid-cols-[1fr_auto] gap-8 items-center">
+        <div className="glass-strong rounded-[2rem] px-6 py-10 sm:p-12 text-white grid lg:grid-cols-[1fr_auto] gap-8 items-center">
           <div>
             <h2 className="text-3xl font-bold">Have a project in mind?</h2>
             <p className="mt-3 text-slate-300 leading-relaxed max-w-xl">
@@ -331,7 +335,7 @@ function Home() {
               scope and a price — no template sales talk.
             </p>
           </div>
-          <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-teal-600 font-medium hover:bg-teal-500 justify-center">
+          <Link to="/contact" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full btn-primary font-semibold justify-center">
             Talk to us <ArrowRight size={18} />
           </Link>
         </div>
@@ -348,14 +352,14 @@ function Products() {
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((p) => <ProductCard key={p.name} p={p} />)}
       </div>
-      <div className="mt-12 bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
-        <h3 className="text-xl font-bold text-slate-900">Open source</h3>
-        <p className="mt-2 text-slate-600 leading-relaxed max-w-2xl">
+      <div className="mt-12 glass glass-hover rounded-3xl p-6 sm:p-8">
+        <h3 className="text-xl font-bold text-white">Open source</h3>
+        <p className="mt-2 text-slate-300 leading-relaxed max-w-2xl">
           Much of our work is public on GitHub, including the yt-dl downloader,
           MediaPulse and the data updaters behind Free Proxies and Free Spotify
           Token. Issues and pull requests are welcome.
         </p>
-        <a href="https://github.com/mauricegift" className="mt-4 inline-flex items-center gap-2 font-medium text-teal-800 hover:text-teal-600">
+        <a href="https://github.com/mauricegift" className="mt-4 inline-flex items-center gap-2 font-medium text-teal-300 hover:text-teal-200">
           <Github size={18} /> github.com/mauricegift
         </a>
       </div>
@@ -370,14 +374,14 @@ function Services() {
         sub="Practical software services, priced and scoped clearly before we start. If we are not the right fit, we will say so." />
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s) => (
-          <article key={s.name} className="bg-white border border-slate-200 rounded-xl p-6">
-            <span className="grid place-items-center w-11 h-11 rounded-lg bg-teal-50 text-teal-800">{s.icon}</span>
-            <h3 className="mt-4 text-lg font-bold text-slate-900">{s.name}</h3>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">{s.desc}</p>
+          <article key={s.name} className="glass glass-hover rounded-3xl p-6">
+            <span className="grid place-items-center w-12 h-12 rounded-2xl icon-chip">{s.icon}</span>
+            <h3 className="mt-4 text-lg font-bold text-white">{s.name}</h3>
+            <p className="mt-2 text-sm text-slate-300 leading-relaxed">{s.desc}</p>
             <ul className="mt-4 space-y-2">
               {s.points.map((pt) => (
-                <li key={pt} className="flex gap-2 text-sm text-slate-700">
-                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-teal-700" /> {pt}
+                <li key={pt} className="flex gap-2 text-sm text-slate-200">
+                  <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-teal-300" /> {pt}
                 </li>
               ))}
             </ul>
@@ -390,7 +394,7 @@ function Services() {
           ["2. Get a clear scope", "We reply with what we will build, what it costs and how long it takes."],
           ["3. Ship and support", "We launch it, hand over the keys, and stay available for fixes and improvements."],
         ].map(([t, d]) => (
-          <div key={t} className="bg-slate-900 text-white rounded-xl p-6">
+          <div key={t} className="glass glass-hover rounded-3xl p-6">
             <h3 className="font-bold">{t}</h3>
             <p className="mt-2 text-sm text-slate-300 leading-relaxed">{d}</p>
           </div>
@@ -405,7 +409,7 @@ function About() {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
       <SectionHead kicker="About" title="A small Kenyan team that ships" />
       <div className="mt-8 grid lg:grid-cols-2 gap-10">
-        <div className="space-y-5 text-slate-700 leading-relaxed">
+        <div className="space-y-5 text-slate-200 leading-relaxed">
           <p>
             Gifted Tech is a software studio based in Eldoret, Kenya, led by
             Maurice. We build and operate our own products — Gifted Pay for
@@ -424,10 +428,10 @@ function About() {
             we build it, on GitHub.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
-            <a href="https://github.com/mauricegift" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-slate-900 text-white font-medium hover:bg-slate-700">
+            <a href="https://github.com/mauricegift" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full btn-primary text-white font-semibold">
               <Github size={18} /> GitHub
             </a>
-            <Link to="/contact" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-slate-300 font-medium hover:bg-white">
+            <Link to="/contact" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full btn-glass font-semibold text-white">
               Contact us
             </Link>
           </div>
@@ -439,9 +443,9 @@ function About() {
             ["Approach", "Ship small, measure with real users, improve in the open."],
             ["Products live", "Gifted Pay, yt-dl, MediaPulse, mcow and more."],
           ].map(([k, v]) => (
-            <div key={k} className="bg-white border border-slate-200 rounded-xl p-5">
-              <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">{k}</p>
-              <p className="mt-1.5 text-slate-700">{v}</p>
+            <div key={k} className="glass glass-hover rounded-3xl p-5">
+              <p className="text-sm font-semibold uppercase tracking-wide text-teal-300">{k}</p>
+              <p className="mt-1.5 text-slate-200">{v}</p>
             </div>
           ))}
         </div>
@@ -455,7 +459,7 @@ function Contact() {
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const mailto = `mailto:${EMAIL}?subject=${encodeURIComponent(subject || "Project enquiry")}&body=${encodeURIComponent(`Hi Gifted Tech,\n\n${message}\n\n— ${name}`)}`;
-  const inputCls = "w-full rounded-md border border-slate-300 bg-white px-3.5 py-3 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600";
+  const inputCls = "glass-input w-full rounded-2xl px-4 py-3.5 text-base";
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
       <SectionHead kicker="Contact" title="Talk to us"
@@ -468,39 +472,39 @@ function Contact() {
             { icon: <MessageCircle size={20} />, label: "WhatsApp channel", value: "Follow Gifted Tech updates", href: WHATSAPP_CHANNEL },
             { icon: <MapPin size={20} />, label: "Location", value: "Moi University, Annex Campus, Eldoret, Kenya" },
           ].map((c) => (
-            <div key={c.label} className="bg-white border border-slate-200 rounded-xl p-5 flex gap-4">
-              <span className="grid place-items-center w-11 h-11 rounded-lg bg-teal-50 text-teal-800 shrink-0">{c.icon}</span>
+            <div key={c.label} className="glass glass-hover rounded-3xl p-5 flex gap-4">
+              <span className="grid place-items-center w-12 h-12 rounded-2xl icon-chip shrink-0">{c.icon}</span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">{c.label}</p>
+                <p className="text-sm font-semibold uppercase tracking-wide text-slate-400">{c.label}</p>
                 {c.href
-                  ? <a href={c.href} className="font-medium text-slate-900 hover:text-teal-700 break-all">{c.value}</a>
-                  : <p className="font-medium text-slate-900">{c.value}</p>}
+                  ? <a href={c.href} className="font-medium text-white hover:text-teal-300 break-all">{c.value}</a>
+                  : <p className="font-medium text-white">{c.value}</p>}
               </div>
             </div>
           ))}
           <div className="flex gap-3 px-1 pt-1">
-            <a aria-label="GitHub" className="text-slate-600 hover:text-slate-950" href="https://github.com/mauricegift"><Github size={22} /></a>
-            <a aria-label="Instagram" className="text-slate-600 hover:text-slate-950" href="https://instagram.com/gifted_.space"><Instagram size={22} /></a>
-            <a aria-label="Twitter / X" className="text-slate-600 hover:text-slate-950" href="https://x.com/GiftedMauriceKe"><Twitter size={22} /></a>
+            <a aria-label="GitHub" className="text-slate-200 hover:text-white" href="https://github.com/mauricegift"><Github size={22} /></a>
+            <a aria-label="Instagram" className="text-slate-200 hover:text-white" href="https://instagram.com/gifted_.space"><Instagram size={22} /></a>
+            <a aria-label="Twitter / X" className="text-slate-200 hover:text-white" href="https://x.com/GiftedMauriceKe"><Twitter size={22} /></a>
           </div>
         </div>
-        <form className="bg-white border border-slate-200 rounded-xl p-6 space-y-4" onSubmit={(e) => { e.preventDefault(); window.location.href = mailto; }}>
-          <h3 className="text-lg font-bold text-slate-900">Send an enquiry</h3>
-          <p className="text-sm text-slate-500">This opens your email app with the message ready to send. Nothing is stored on this site.</p>
+        <form className="glass-strong rounded-3xl p-6 sm:p-8 space-y-4" onSubmit={(e) => { e.preventDefault(); window.location.href = mailto; }}>
+          <h3 className="text-lg font-bold text-white">Send an enquiry</h3>
+          <p className="text-sm text-slate-400">This opens your email app with the message ready to send. Nothing is stored on this site.</p>
           <div>
-            <label htmlFor="c-name" className="block text-sm font-medium text-slate-700 mb-1.5">Your name</label>
+            <label htmlFor="c-name" className="block text-sm font-medium text-slate-100 mb-1.5">Your name</label>
             <input id="c-name" className={inputCls} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
           </div>
           <div>
-            <label htmlFor="c-subject" className="block text-sm font-medium text-slate-700 mb-1.5">Subject</label>
+            <label htmlFor="c-subject" className="block text-sm font-medium text-slate-100 mb-1.5">Subject</label>
             <input id="c-subject" className={inputCls} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="e.g. Website for my business" />
           </div>
           <div>
-            <label htmlFor="c-message" className="block text-sm font-medium text-slate-700 mb-1.5">Message</label>
+            <label htmlFor="c-message" className="block text-sm font-medium text-slate-100 mb-1.5">Message</label>
             <textarea id="c-message" className={inputCls} rows={6} value={message} onChange={(e) => setMessage(e.target.value)}
               placeholder="What are you building, and what do you need from us?" required />
           </div>
-          <button type="submit" className="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-6 py-3 rounded-md bg-teal-700 text-white font-medium hover:bg-teal-600">
+          <button type="submit" className="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-6 py-3 rounded-full btn-primary text-white font-semibold">
             <Mail size={18} /> Send via email
           </button>
         </form>
@@ -512,9 +516,9 @@ function Contact() {
 function Legal({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="max-w-3xl mx-auto px-4 sm:px-6 py-14">
-      <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
-      <p className="mt-2 text-sm text-slate-500">Last updated: 20 December 2026</p>
-      <div className="mt-8 space-y-6 text-slate-700 leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-slate-900 [&_h2]:mb-2">
+      <h1 className="text-3xl font-bold text-white">{title}</h1>
+      <p className="mt-2 text-sm text-slate-400">Last updated: 20 December 2026</p>
+      <div className="mt-8 space-y-6 text-slate-200 leading-relaxed [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:mb-2">
         {children}
       </div>
     </section>
@@ -542,7 +546,7 @@ function Privacy() {
       </div>
       <div>
         <h2>Questions</h2>
-        <p>Email <a className="text-teal-800 underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> and we will help.</p>
+        <p>Email <a className="text-teal-300 underline" href={`mailto:${EMAIL}`}>{EMAIL}</a> and we will help.</p>
       </div>
     </Legal>
   );
@@ -569,7 +573,7 @@ function Terms() {
       </div>
       <div>
         <h2>Contact</h2>
-        <p>Questions about these terms: <a className="text-teal-800 underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+        <p>Questions about these terms: <a className="text-teal-300 underline" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
       </div>
     </Legal>
   );
@@ -578,10 +582,10 @@ function Terms() {
 function NotFound() {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-24 text-center">
-      <p className="text-6xl font-bold text-slate-300">404</p>
-      <h1 className="mt-4 text-2xl font-bold text-slate-900">Page not found</h1>
-      <p className="mt-3 text-slate-600">The page you are looking for has moved or no longer exists.</p>
-      <Link to="/" className="mt-8 inline-flex items-center gap-2 px-5 py-3 rounded-md bg-teal-700 text-white font-medium hover:bg-teal-600">
+      <p className="text-6xl font-bold text-white/25">404</p>
+      <h1 className="mt-4 text-2xl font-bold text-white">Page not found</h1>
+      <p className="mt-3 text-slate-300">The page you are looking for has moved or no longer exists.</p>
+      <Link to="/" className="mt-8 inline-flex items-center gap-2 px-5 py-3 rounded-full btn-primary text-white font-semibold">
         Back to home <ArrowRight size={18} />
       </Link>
     </section>
@@ -592,7 +596,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-slate-50 font-sans">
+      <div className="min-h-screen flex flex-col font-sans text-white relative">
+        <div className="aurora" aria-hidden="true"><div className="blob-amber" /></div>
         <Header />
         <main className="flex-1">
           <Routes>
