@@ -6,7 +6,8 @@ media tools and APIs built and run in Kenya.
 Live products linked from the site include
 [Gifted Pay](https://pay.gifted.co.ke),
 [yt-dl](https://yt.gifted.co.ke),
-[MediaPulse](https://github.com/mauricegift/media-pulse) and
+[MediaPulse](https://github.com/mauricegift/media-pulse),
+[MovieFlix](https://movieflix.gifted.co.ke) and
 [mcow API](https://mcow.gifted.eu.cc).
 
 ## Stack

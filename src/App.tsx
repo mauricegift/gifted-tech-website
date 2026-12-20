@@ -5,7 +5,7 @@ import {
 import {
   Menu, X, ArrowRight, ArrowUpRight, CreditCard, Download, Smartphone,
   Code2, Gift, Database, Coins, Mail, Phone, MapPin, Github, Instagram,
-  Twitter, MessageCircle, Server, Globe, Bot, Wrench, CheckCircle2,
+  Twitter, MessageCircle, Server, Globe, Bot, Wrench, CheckCircle2, Film,
 } from "lucide-react";
 
 const EMAIL = "maurice@gifted.co.ke";
@@ -35,7 +35,13 @@ const products: Product[] = [
     name: "MediaPulse", tag: "Android app",
     desc: "Stream, download and play media offline on Android. YouTube and TikTok support, quality selection, library and background playback.",
     url: "https://github.com/mauricegift/media-pulse/releases/latest/download/app-release.apk",
-    cta: "Download the APK", icon: <Smartphone size={22} />, meta: "Android · free",
+    cta: "Download MediaPulse", icon: <Smartphone size={22} />, meta: "Android · free",
+  },
+  {
+    name: "MovieFlix", tag: "Android app",
+    desc: "Movies, series, live football and sport, music and novels in one free Android app, with downloads for offline watching.",
+    url: "https://movieflix.gifted.co.ke", cta: "Visit MovieFlix",
+    icon: <Film size={22} />, meta: "Android · free · v1.0.3",
   },
   {
     name: "mcow API", tag: "Developer API",
@@ -203,6 +209,7 @@ function Footer() {
             <li><a className="hover:text-white" href="https://pay.gifted.co.ke">Gifted Pay</a></li>
             <li><a className="hover:text-white" href="https://yt.gifted.co.ke">yt-dl downloader</a></li>
             <li><a className="hover:text-white" href="https://github.com/mauricegift/media-pulse">MediaPulse</a></li>
+            <li><a className="hover:text-white" href="https://movieflix.gifted.co.ke">MovieFlix</a></li>
             <li><a className="hover:text-white" href="https://mcow.gifted.eu.cc">mcow API</a></li>
           </ul>
         </div>
