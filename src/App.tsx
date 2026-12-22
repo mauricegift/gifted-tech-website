@@ -29,7 +29,7 @@ const products: Product[] = [
     name: "yt-dl", tag: "Open source API",
     desc: "Cookie-free YouTube downloader API and web tool. Video with sound plus separate audio, quality options, streaming and download links, per-IP rate limiting.",
     url: "https://yt.gifted.co.ke", cta: "Try the downloader",
-    icon: <Download size={22} />, meta: "v1.8.0 · MIT licensed",
+    icon: <Download size={22} />, meta: "v1.11.1 · MIT licensed",
   },
   {
     name: "MediaPulse", tag: "Android app",
@@ -48,6 +48,12 @@ const products: Product[] = [
     desc: "A Cloudflare Worker API powering search and audio features in MediaPulse, built for speed at the edge.",
     url: "https://mcow.gifted.eu.cc", cta: "View the API",
     icon: <Code2 size={22} />, meta: "Cloudflare Workers",
+  },
+  {
+    name: "gifted-btns", tag: "npm package",
+    desc: "Open-source Baileys plugin for interactive WhatsApp buttons and messages. Works in both CommonJS and ESM projects.",
+    url: "https://github.com/mauricegift/gifted-btns", cta: "View on GitHub",
+    icon: <Bot size={22} />, meta: "npm · v1.0.3 · open source",
   },
   {
     name: "Free Proxies", tag: "Open data",
@@ -211,6 +217,7 @@ function Footer() {
             <li><a className="hover:text-white" href="https://github.com/mauricegift/media-pulse">MediaPulse</a></li>
             <li><a className="hover:text-white" href="https://movieflix.gifted.co.ke">MovieFlix</a></li>
             <li><a className="hover:text-white" href="https://mcow.gifted.eu.cc">mcow API</a></li>
+            <li><a className="hover:text-white" href="https://github.com/mauricegift/gifted-btns">gifted-btns</a></li>
           </ul>
         </div>
         <div>
